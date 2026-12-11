@@ -13,10 +13,7 @@ import Spinner from '../Spinner/Spinner.jsx';
 
 const DEFAULT_ID_TAG = 'OPERATOR-01';
 
-/**
- * Reusable Confirmation Modal for OCPP Remote Control Commands:
- *  - action: { type: 'start' | 'stop' | 'reset' | 'unlock' | 'availability' | 'diagnostics', station, connector? } | null
- */
+// Command popup
 export default function RemoteActionModal({ action, onClose, onSuccess }) {
   const toast = useToast();
   const [idTag, setIdTag] = useState(DEFAULT_ID_TAG);

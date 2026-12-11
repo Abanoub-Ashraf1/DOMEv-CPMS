@@ -51,7 +51,7 @@
   position: relative;
 }
 
-/* Subtle pulsing ring & soft glow animation for active OCPP Charging state */
+/* Charging pulse */
 .badge[data-status='Charging'] {
   animation: charging-glow 2.4s ease-in-out infinite;
 }

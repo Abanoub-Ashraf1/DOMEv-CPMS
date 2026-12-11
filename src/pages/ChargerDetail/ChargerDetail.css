@@ -50,7 +50,7 @@
   flex-wrap: wrap;
 }
 
-/* BootNotification Hardware Panel */
+/* Hardware panel */
 .detail__boot {
   padding: 20px;
   margin-bottom: var(--space-5);
@@ -123,7 +123,7 @@
   font-size: var(--text-xs);
 }
 
-/* Connectors section */
+/* Connectors */
 .detail__section-title {
   display: flex;
   justify-content: space-between;
@@ -174,7 +174,7 @@
   gap: var(--space-2);
 }
 
-/* Active Session Banner */
+/* Session bar */
 .session-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -211,7 +211,7 @@
   color: var(--color-primary);
 }
 
-/* MeterValues Tiles */
+/* Meter tiles */
 .meter-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -241,7 +241,7 @@
   color: var(--color-text);
 }
 
-/* Load & SoC Bars */
+/* Progress bars */
 .bars-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

@@ -37,7 +37,7 @@
   width: auto;
   display: block;
   object-fit: contain;
-  /* Invert dark logo asset to crisp white on the deep slate sidebar */
+  /* White logo */
   filter: brightness(0) invert(1);
 }
 
@@ -167,7 +167,7 @@
   padding-left: 2px;
 }
 
-/* Right pane with persistent top header */
+/* Right side */
 .layout__content {
   display: flex;
   flex-direction: column;
@@ -220,7 +220,7 @@
   flex-wrap: wrap;
 }
 
-/* RBAC Role Switcher */
+/* Role switch */
 .role-switcher {
   display: inline-flex;
   align-items: center;
@@ -256,7 +256,7 @@
   color: var(--color-text);
 }
 
-/* Simulate Live Metrics Toggle Switch */
+/* Live toggle */
 .sim-toggle {
   display: inline-flex;
   align-items: center;

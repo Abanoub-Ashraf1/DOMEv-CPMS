@@ -1,9 +1,4 @@
-/**
- * DOMEV CPMS — Centralized API Client
- *
- * Flip VITE_USE_MOCK=false in .env to connect every module to the live
- * backend REST API defined by VITE_API_BASE_URL.
- */
+// API client
 
 export const USE_MOCK_DATA = import.meta.env.VITE_USE_MOCK !== 'false';
 export const USE_MOCK = USE_MOCK_DATA;
@@ -33,14 +28,11 @@ export function setAuthToken(token) {
     if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
     else localStorage.removeItem(AUTH_TOKEN_KEY);
   } catch {
-    // Ignore storage errors in restricted environments
+    // Ignore errors
   }
 }
 
-/**
- * Standard JSON fetch wrapper ready for JWT/Bearer authentication and
- * RESTful CPMS backend endpoints.
- */
+// Fetch helper
 export async function apiRequest(path, options = {}) {
   const token = getAuthToken();
   const headers = {
@@ -63,7 +55,7 @@ export async function apiRequest(path, options = {}) {
   return res.json();
 }
 
-// Reactive pub/sub bus for mock mode (mirrors WebSocket/SSE live updates)
+// Update listeners
 const mockListeners = new Set();
 
 export function subscribeToMockUpdates(listener) {
@@ -76,7 +68,7 @@ export function notifyMockListeners() {
     try {
       fn();
     } catch {
-      // Isolate listener errors
+      // Ignore errors
     }
   });
 }

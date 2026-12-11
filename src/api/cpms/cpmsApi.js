@@ -1,15 +1,9 @@
-/**
- * DOMEV CPMS — Domain API Services
- *
- * Covers Multi-Site Management, Users & RFID, Tariffs, Faults & Diagnostics,
- * Load Balancing, RBAC, Operational Reporting, and API Integrations.
- * Automatically switches between mock store and REST API via VITE_USE_MOCK.
- */
+// CPMS api
 
 import { USE_MOCK_DATA, wait, apiRequest, notifyMockListeners } from '../client/apiClient.js';
 import { getMockStore } from '../chargers/chargersApi.js';
 
-/* ---------- Multi-Site Management ---------- */
+/* Sites */
 export async function getSites() {
   if (!USE_MOCK_DATA) return apiRequest('/sites');
   await wait(80);
@@ -85,7 +79,7 @@ export async function updateSiteLoadConfig(siteId, { gridCapacityKw, loadBalanci
   return structuredClone(site);
 }
 
-/* ---------- Users & RFID Management ---------- */
+/* Users */
 export async function getUsers() {
   if (!USE_MOCK_DATA) return apiRequest('/users');
   await wait(80);
@@ -128,7 +122,7 @@ export async function toggleUserRfidStatus(userId) {
   return structuredClone(user);
 }
 
-/* ---------- Tariff Configuration ---------- */
+/* Tariffs */
 export async function getTariffs() {
   if (!USE_MOCK_DATA) return apiRequest('/tariffs');
   await wait(80);
@@ -192,7 +186,7 @@ export async function toggleTariffActive(tariffId) {
   return structuredClone(tariff);
 }
 
-/* ---------- Fault Alerts & Remote Diagnostics ---------- */
+/* Faults */
 export async function getFaults() {
   if (!USE_MOCK_DATA) return apiRequest('/faults');
   await wait(80);
@@ -213,7 +207,7 @@ export async function resolveFault(faultId) {
   return structuredClone(fault);
 }
 
-/* ---------- Role-Based Access Control (RBAC) ---------- */
+/* Roles */
 export async function getRbacData() {
   if (!USE_MOCK_DATA) return apiRequest('/rbac');
   await wait(80);
@@ -237,7 +231,7 @@ export async function updateOperatorRole(operatorId, roleId) {
   return structuredClone(op);
 }
 
-/* ---------- API & Third-Party Integrations ---------- */
+/* Integrations */
 export async function getIntegrations() {
   if (!USE_MOCK_DATA) return apiRequest('/integrations');
   await wait(80);
@@ -318,7 +312,7 @@ export async function createWebhook({ name, url, events }) {
   return structuredClone(hook);
 }
 
-/* ---------- Revenue & Operational Reporting ---------- */
+/* Reports */
 export async function getOperationalReport() {
   if (!USE_MOCK_DATA) return apiRequest('/reports/overview');
   await wait(100);

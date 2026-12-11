@@ -14,7 +14,7 @@ export function SimulationProvider({ children }) {
   useEffect(() => {
     if (!liveSim || !USE_MOCK_DATA) return undefined;
 
-    // Immediate first tick after 2s, then every 2s so kWh & session timers visibly advance
+    // Update timer
     const timer = setInterval(() => {
       simulateTelemetryTick(2);
       setTickCount((c) => c + 1);

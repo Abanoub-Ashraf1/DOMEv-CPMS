@@ -33,6 +33,9 @@ export default function Dashboard() {
   const [siteFilter, setSiteFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
   const [modalAction, setModalAction] = useState(null);
+  // Open groups
+  const [openMap, setOpenMap] = useState({});
+  const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches;
 
   const sites = sitesData ?? [];
   const canControl = can('canControlChargers');
@@ -89,6 +92,24 @@ export default function Dashboard() {
     });
   }, [siteScopedStations, query, statusFilter]);
 
+  // Group by site
+  const groups = useMemo(() => {
+    const map = new Map();
+    filteredStations.forEach((s) => {
+      if (!map.has(s.siteId)) map.set(s.siteId, { id: s.siteId, name: s.siteName, stations: [] });
+      map.get(s.siteId).stations.push(s);
+    });
+    return [...map.values()];
+  }, [filteredStations]);
+
+  const filtersActive = Boolean(query.trim()) || statusFilter !== 'All';
+
+  const isOpen = (id, index) =>
+    openMap[id] ?? (filtersActive || !isMobile || index === 0);
+
+  const toggleGroup = (id, index) =>
+    setOpenMap((prev) => ({ ...prev, [id]: !isOpen(id, index) }));
+
   return (
     <>
       <div
@@ -137,7 +158,7 @@ export default function Dashboard() {
         </p>
       ) : (
         <>
-          {/* KPI Summary Cards */}
+          {/* KPI cards */}
           <section className="kpi-grid" aria-label="Key performance indicators">
             <article className="panel kpi">
               <div className="kpi__top">
@@ -188,7 +209,7 @@ export default function Dashboard() {
             </article>
           </section>
 
-          {/* Search, Site Filter & Status Filter Bar */}
+          {/* Filters */}
           <section className="filter-bar panel" aria-label="Search and filter charge points">
             <div className="search-field">
               <svg
@@ -249,7 +270,7 @@ export default function Dashboard() {
             </div>
           </section>
 
-          {/* Charge Points Grid */}
+          {/* Station list */}
           <div className="section-head">
             <h2>Live Charge Points</h2>
             <span className="section-head__meta">
@@ -273,8 +294,49 @@ export default function Dashboard() {
               </button>
             </div>
           ) : (
+            <div className="site-groups">
+              {groups.map((group, index) => {
+                const open = isOpen(group.id, index);
+                const onlineCount = group.stations.filter(isOnline).length;
+                const chargingCount = group.stations.filter((s) => deriveStationStatus(s) === 'Charging').length;
+                const faultCount = group.stations.filter((s) => deriveStationStatus(s) === 'Faulted').length;
+                return (
+                  <section key={group.id} className="site-group panel">
+                    <button
+                      type="button"
+                      className="site-group__head"
+                      aria-expanded={open}
+                      onClick={() => toggleGroup(group.id, index)}
+                    >
+                      <span className="site-group__title">
+                        <strong>{group.name}</strong>
+                        <small>
+                          {group.stations.length} charger{group.stations.length === 1 ? '' : 's'}
+                        </small>
+                      </span>
+                      <span className="site-group__chips">
+                        <span className="chip">
+                          {onlineCount}/{group.stations.length} online
+                        </span>
+                        {chargingCount > 0 && <span className="chip chip--accent">{chargingCount} charging</span>}
+                        {faultCount > 0 && <span className="chip chip--danger">{faultCount} fault</span>}
+                      </span>
+                      <svg
+                        className={`site-group__arrow ${open ? 'site-group__arrow--open' : ''}`}
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        aria-hidden="true"
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+                    {open && (
             <div className="station-grid">
-              {filteredStations.map((station) => {
+              {group.stations.map((station) => {
                 const online = isOnline(station);
                 const status = deriveStationStatus(station);
                 const connector = getPrimaryConnector(station);
@@ -311,7 +373,7 @@ export default function Dashboard() {
                       </span>
                     </div>
 
-                    {/* Multi-connector summary pills */}
+                    {/* Connector pills */}
                     <div className="conn-pills" aria-label="Connectors">
                       {station.connectors.map((c) => {
                         const cStatus = online ? c.status : 'Offline';
@@ -326,7 +388,7 @@ export default function Dashboard() {
                       })}
                     </div>
 
-                    {/* State-specific telemetry body */}
+                    {/* Live data */}
                     {status === 'Charging' && connector && (
                       <div className="station-card__telemetry">
                         <div className="telemetry-head">
@@ -398,7 +460,7 @@ export default function Dashboard() {
                       </div>
                     )}
 
-                    {/* Action footer */}
+                    {/* Buttons */}
                     <div className="station-card__foot">
                       {connector?.status === 'Charging' && online ? (
                         <button
@@ -443,6 +505,11 @@ export default function Dashboard() {
                       </Link>
                     </div>
                   </article>
+                );
+              })}
+            </div>
+                    )}
+                  </section>
                 );
               })}
             </div>

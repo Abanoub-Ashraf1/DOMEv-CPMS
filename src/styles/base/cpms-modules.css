@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Shared CPMS Module Primitives (Cards, Grids, Charts, Badges, Forms)
-   ========================================================================== */
+/* Shared styles */
 
 .cpms-hero-split {
   display: grid;
@@ -51,7 +49,7 @@
   }
 }
 
-/* Summary / Metric Strips */
+/* Stat cards */
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -86,7 +84,7 @@
   color: var(--color-text-muted);
 }
 
-/* Module Grids */
+/* Grids */
 .card-grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -130,7 +128,7 @@
   flex-wrap: wrap;
 }
 
-/* Key-value metadata row */
+/* Info grid */
 .kv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -159,7 +157,7 @@
   color: var(--color-text);
 }
 
-/* Soft info banner (e.g. backend / deferred notice) */
+/* Info banner */
 .info-banner {
   display: flex;
   align-items: center;
@@ -180,7 +178,7 @@
   color: var(--color-text);
 }
 
-/* Tags & Chips */
+/* Chips */
 .chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -218,7 +216,7 @@
   color: var(--status-faulted);
 }
 
-/* Inline Form Grids (in modals or drawers) */
+/* Forms */
 .form-grid {
   display: grid;
   gap: 12px;
@@ -243,7 +241,7 @@
   font-weight: 500;
 }
 
-/* Utilization / Progress Bar */
+/* Progress bar */
 .util-bar {
   height: 8px;
   border-radius: 999px;
@@ -267,7 +265,7 @@
   background: var(--status-faulted);
 }
 
-/* Clean Bar Chart */
+/* Bar chart */
 .chart-bars {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -311,7 +309,7 @@
   color: var(--color-primary);
 }
 
-/* Connector mini-pills on station cards */
+/* Connector pills */
 .conn-pills {
   display: flex;
   flex-wrap: wrap;
@@ -337,7 +335,7 @@
   background: var(--status-color, var(--status-unavailable));
 }
 
-/* RBAC Read-only hint */
+/* Locked hint */
 .rbac-lock {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -354,9 +352,7 @@
   }
 }
 
-/* ==========================================================================
-   Dashboard background image + overlay
-   ========================================================================== */
+/* Page background */
 .dash-bg {
   position: fixed;
   inset: 0;
@@ -386,7 +382,7 @@
   );
 }
 
-/* Let the background show through the cards on the dashboard */
+/* See-through cards */
 .layout__content:has(.dash-bg) .panel {
   background: color-mix(in srgb, var(--color-surface) 80%, transparent);
   backdrop-filter: blur(6px);
@@ -407,10 +403,8 @@
   grid-template-columns: 1fr;
 }
 
-/* ==========================================================================
-   Responsive hardening (phones -> large desktops)
-   ========================================================================== */
-/* clip (not hidden) so position: sticky on the sidebar keeps working */
+/* Responsive */
+/* Keep sticky */
 html, body { overflow-x: clip; }
 img { max-width: 100%; }
 
@@ -428,7 +422,7 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 960px) {
-  /* Mobile / tablet nav: compact brand + horizontally scrollable links */
+  /* Mobile nav */
   .sidebar { padding: 10px 14px; gap: 8px; }
   .sidebar__brand { padding-bottom: 6px; border-bottom: 0; }
   .sidebar__nav {
@@ -477,3 +471,92 @@ img { max-width: 100%; }
   .role-switcher__label { display: none; }
 }
 
+
+/* Site groups */
+.site-groups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.site-group {
+  overflow: hidden;
+}
+
+.site-group__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px 18px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.site-group__head:hover {
+  background: var(--color-surface-2);
+}
+
+.site-group__title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.site-group__title strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.site-group__title small {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.site-group__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.site-group__arrow {
+  flex: none;
+  color: var(--color-text-muted);
+  transition: transform var(--transition);
+}
+
+.site-group__arrow--open {
+  transform: rotate(180deg);
+}
+
+.site-group .station-grid {
+  padding: 4px 14px 16px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .site-group__head {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+  .site-group__title {
+    flex: 1 1 60%;
+  }
+  .site-group__chips {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .site-group .station-grid {
+    padding: 12px 10px 12px;
+    gap: 10px;
+  }
+  .site-group .station-card {
+    padding: 12px;
+    gap: 10px;
+  }
+}

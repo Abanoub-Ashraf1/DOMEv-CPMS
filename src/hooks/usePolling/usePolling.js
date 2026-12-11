@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { subscribeToMockUpdates, USE_MOCK_DATA } from '../../api/chargers/chargersApi.js';
 
-/**
- * Polls an async API fetcher on an interval, and in mock mode immediately
- * re-fetches whenever a remote OCPP command or simulated telemetry tick fires.
- * Ready to be swapped for WebSocket/SSE subscriptions when connecting live backends.
- */
+// Auto refresh
 export function usePolling(fn, intervalMs = 10000, deps = []) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);

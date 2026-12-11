@@ -17,10 +17,7 @@ export function useAuth() {
   return useContext(AuthContext);
 }
 
-/**
- * Frontend RBAC provider prepared for backend JWT / /auth/me hydration.
- * Allows switching roles in mock mode to verify permission gating across CPMS views.
- */
+// Role provider
 export function AuthProvider({ children }) {
   const [roleId, setRoleId] = useState(
     () => (SHOW_SYSTEM_MODULES ? localStorage.getItem('cpms-active-role') : null) ?? 'super_admin'

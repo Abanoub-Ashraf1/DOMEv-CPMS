@@ -150,7 +150,7 @@ export default function Integrations() {
         </p>
       ) : (
         <>
-          {/* Protocol Gateways */}
+          {/* Gateways */}
           <div className="section-head">
             <h2>OCPP &amp; OCPI Protocol Gateways</h2>
             <span className="section-head__meta">Hardware &amp; roaming endpoints</span>
@@ -183,7 +183,7 @@ export default function Integrations() {
             ))}
           </div>
 
-          {/* API Keys */}
+          {/* API keys */}
           <div className="section-head">
             <h2>API Keys</h2>
             <span className="section-head__meta">{apiKeys.length} keys issued</span>
@@ -309,7 +309,7 @@ export default function Integrations() {
         </>
       )}
 
-      {/* Create API Key Modal */}
+      {/* Key popup */}
       <Modal
         open={keyModalOpen}
         busy={saving}
@@ -353,7 +353,7 @@ export default function Integrations() {
         </form>
       </Modal>
 
-      {/* Create Webhook Modal */}
+      {/* Webhook popup */}
       <Modal
         open={hookModalOpen}
         busy={saving}

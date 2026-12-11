@@ -23,7 +23,7 @@ import {
 
 export { USE_MOCK_DATA, USE_MOCK, subscribeToMockUpdates };
 
-// Centralized in-memory CPMS mock store (replaced by backend REST + WS when VITE_USE_MOCK=false)
+// Mock data
 const store = {
   sites: createMockSites(),
   tariffs: createMockTariffs(),
@@ -43,10 +43,7 @@ export function getMockStore() {
   return store;
 }
 
-/**
- * Called by the "Simulate Live Metrics" toggle every ~2s to emulate
- * incoming OCPP MeterValues & Heartbeat frames over WebSocket.
- */
+// Fake live updates
 export function simulateTelemetryTick(stepSeconds = 2) {
   if (!USE_MOCK_DATA) return;
 
@@ -300,7 +297,7 @@ export async function resetCharger(stationId, { type = 'Soft' } = {}) {
     connector.metrics = { ...IDLE_METRICS };
   });
 
-  // Resolve open hardware faults on this station
+  // Clear faults
   store.faults.forEach((f) => {
     if (f.stationId === stationId && f.status === 'Open') {
       f.status = 'Resolved';
@@ -400,6 +397,6 @@ export async function setChargerPowerLimit(stationId, { maxAllocatedKw }) {
   return structuredClone(station);
 }
 
-// Compatibility aliases
+// Old names
 export const getChargers = getStations;
 export const getCharger = getStationById;

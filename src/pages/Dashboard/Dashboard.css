@@ -31,7 +31,7 @@
   50% { opacity: 0.45; transform: scale(0.8); }
 }
 
-/* KPI Grid */
+/* KPI cards */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -109,7 +109,7 @@
   color: var(--color-text-muted);
 }
 
-/* Filter Bar */
+/* Filters */
 .filter-bar {
   display: flex;
   align-items: center;
@@ -202,7 +202,7 @@
   opacity: 0.85;
 }
 
-/* Section heading */
+/* Heading */
 .section-head {
   display: flex;
   align-items: baseline;
@@ -216,7 +216,7 @@
   color: var(--color-text-muted);
 }
 
-/* Station Cards */
+/* Station cards */
 .station-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -301,7 +301,7 @@
 .hb-dot--online { background: var(--status-available); }
 .hb-dot--offline { background: var(--status-unavailable); }
 
-/* Active Charging Telemetry Box */
+/* Live box */
 .station-card__telemetry {
   display: grid;
   gap: 10px;
@@ -359,7 +359,7 @@
   transition: width 350ms ease;
 }
 
-/* Status info boxes */
+/* Status boxes */
 .station-card__state-box {
   display: flex;
   justify-content: space-between;

@@ -148,7 +148,7 @@ export default function ChargerDetail() {
         </p>
       )}
 
-      {/* Faulted Alert Banner */}
+      {/* Fault banner */}
       {faultedConnector && (
         <div className="alert-banner" role="alert">
           <div className="alert-banner__body">
@@ -179,7 +179,7 @@ export default function ChargerDetail() {
         </div>
       )}
 
-      {/* Offline Banner */}
+      {/* Offline banner */}
       {!online && (
         <div className="alert-banner alert-banner--offline" role="status">
           <div className="alert-banner__body">
@@ -193,7 +193,7 @@ export default function ChargerDetail() {
         </div>
       )}
 
-      {/* BootNotification & CPMS Configuration Panel */}
+      {/* Hardware info */}
       <section className="panel detail__boot" aria-labelledby="boot-heading">
         <div className="detail__section-head">
           <div>
@@ -251,7 +251,7 @@ export default function ChargerDetail() {
         </dl>
       </section>
 
-      {/* Connectors & Real-Time MeterValues */}
+      {/* Connectors */}
       <section aria-labelledby="connectors-heading">
         <div className="detail__section-title">
           <h2 id="connectors-heading">Connectors &amp; Real-Time MeterValues</h2>
@@ -328,7 +328,7 @@ export default function ChargerDetail() {
                   </div>
                 </div>
 
-                {/* Active Transaction Strip */}
+                {/* Session info */}
                 {connector.status === 'Charging' && connector.transactionId && (
                   <div className="session-strip">
                     <div>
@@ -359,7 +359,7 @@ export default function ChargerDetail() {
                   </div>
                 )}
 
-                {/* MeterValues Telemetry Grid */}
+                {/* Meter values */}
                 <dl className="meter-grid">
                   <div className="meter-tile">
                     <dt>Power Output</dt>
@@ -383,7 +383,7 @@ export default function ChargerDetail() {
                   </div>
                 </dl>
 
-                {/* Power Load & SoC Progress Bars */}
+                {/* Progress bars */}
                 <div className="bars-grid">
                   <div className="bar-block">
                     <div className="bar-block__head">

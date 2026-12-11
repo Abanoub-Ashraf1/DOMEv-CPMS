@@ -1,4 +1,4 @@
-// Centralized DOMEV CPMS branding & static public assets
+// Brand info
 export const BRAND = {
   name: 'DOMEV CPMS',
   shortName: 'DOMEV',

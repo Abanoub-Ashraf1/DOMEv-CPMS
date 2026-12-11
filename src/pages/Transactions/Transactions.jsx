@@ -156,7 +156,7 @@ export default function Transactions() {
         </p>
       )}
 
-      {/* Summary Strip */}
+      {/* Summary */}
       <section className="stat-strip" aria-label="Sessions and billing summary">
         <div className="panel stat-card">
           <span className="stat-card__label">Sessions Listed</span>

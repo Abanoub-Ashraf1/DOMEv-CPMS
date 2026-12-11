@@ -1,6 +1,6 @@
 import './Slot.css';
 
-// Shows your image when `src` is set, otherwise a labelled placeholder.
+// Image placeholder
 export function LogoSlot({ src, alt = 'Logo' }) {
   if (src) return <img className="logo-img" src={src} alt={alt} />;
   return (
