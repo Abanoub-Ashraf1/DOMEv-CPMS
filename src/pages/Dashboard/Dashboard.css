@@ -1,0 +1,423 @@
+.dash__header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(106, 184, 122, 0.14);
+  border: 1px solid rgba(106, 184, 122, 0.45);
+  color: #6ab87a;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.live-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ab87a;
+  animation: live-dot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.kpi {
+  padding: 18px 20px;
+  display: grid;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.kpi[data-status] {
+  border-top: 3px solid var(--status-color);
+}
+
+.kpi__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.kpi__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.kpi__tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.kpi__value {
+  font-family: var(--font-display);
+  font-size: var(--text-kpi);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--color-text);
+}
+
+.kpi__split {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.kpi__value--online {
+  color: var(--status-available);
+}
+
+.kpi__divider {
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+}
+
+.kpi__value--offline {
+  color: var(--status-unavailable);
+}
+
+.kpi__sub {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: var(--space-5);
+  background: var(--color-surface);
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.search-field__icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search-field__input {
+  width: 100%;
+  padding-left: 34px;
+}
+
+.status-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.status-pill:hover {
+  background: var(--color-surface-3);
+  color: var(--color-text);
+}
+
+.status-pill--active {
+  background: #102a34;
+  border-color: #102a34;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .status-pill--active {
+  background: #569166;
+  border-color: #569166;
+  color: #ffffff;
+}
+
+.status-pill--active[data-status] {
+  background: var(--status-color);
+  border-color: var(--status-color);
+  color: #ffffff;
+}
+
+.status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-color);
+}
+
+.status-pill--active .status-pill__dot {
+  background: currentColor;
+}
+
+.status-pill__count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+/* Section heading */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.section-head__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Station Cards */
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-4);
+}
+
+.station-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-left: 4px solid var(--status-color, var(--color-border));
+  background: var(--color-surface);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.station-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.station-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.station-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.station-card__id {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.station-card__id:hover {
+  color: var(--color-accent);
+}
+
+.station-card__ocpp {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.station-card__loc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 3px;
+}
+
+.station-card__hw {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}
+
+.station-card__hb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+}
+
+.hb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.hb-dot--online { background: var(--status-available); }
+.hb-dot--offline { background: var(--status-unavailable); }
+
+/* Active Charging Telemetry Box */
+.station-card__telemetry {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  border: 1px solid color-mix(in srgb, var(--status-charging) 32%, var(--color-border));
+}
+
+.telemetry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}
+
+.telemetry-timer {
+  color: var(--status-charging);
+  font-weight: 600;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+}
+
+.telemetry-grid small {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.telemetry-grid strong {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.soc-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-surface-3);
+  overflow: hidden;
+}
+
+.soc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--status-charging) 0%, var(--color-accent) 100%);
+  transition: width 350ms ease;
+}
+
+/* Status info boxes */
+.station-card__state-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}
+
+.station-card__state-box strong {
+  color: var(--color-text);
+}
+
+.station-card__state-box--preparing {
+  border-color: color-mix(in srgb, var(--status-preparing) 38%, transparent);
+  background: var(--status-preparing-soft);
+}
+
+.station-card__state-box--offline {
+  background: var(--color-surface-3);
+  color: var(--color-text-muted);
+}
+
+.station-card__fault-banner {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--status-faulted-soft);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  font-size: var(--text-xs);
+}
+
+.station-card__fault-banner strong {
+  color: var(--status-faulted);
+  font-family: var(--font-mono);
+}
+
+.station-card__fault-banner span {
+  color: var(--color-primary);
+}
+
+.station-card__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 520px) {
+  .station-grid {
+    grid-template-columns: 1fr;
+  }
+}

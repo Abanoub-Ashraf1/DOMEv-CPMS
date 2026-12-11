@@ -1,0 +1,200 @@
+/* ==========================================================================
+   DOMEV CPMS Operator Design System Tokens
+   Supports Light Mode ([data-theme="light"]) & Dark Mode ([data-theme="dark"]).
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.75rem;
+  --text-kpi: 2rem;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radii & Motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Shared Hero & On-Dark Tokens (same in Light & Dark) */
+  --color-hero-bg: #102a34;
+  --color-text-on-dark: #ffffff;
+}
+
+/* ==========================================================================
+   Light Mode Palette
+   ========================================================================== */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Backgrounds & Surfaces */
+  --color-background: #fcfbf9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f4f1;
+  --color-surface-3: #eeece8;
+
+  /* Typography (Text Colors) */
+  --color-primary: #1e4552;
+  --color-text: #1a1a1a;
+  --color-text-muted: #555555;
+
+  /* Borders & Elevation */
+  --color-border: #e4e1db;
+  --color-border-strong: #cfc9bf;
+  --shadow-sm: 0 1px 2px rgba(16, 42, 52, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 42, 52, 0.09);
+
+  /* Brand Accent (aligned with Light Outline Button) */
+  --color-accent: #569166;
+  --color-accent-hover: #3d7a52;
+  --color-accent-soft: rgba(86, 145, 102, 0.12);
+
+  /* Ghost Button (Light Mode) */
+  --btn-ghost-bg: rgba(255, 255, 255, 0.07);
+  --btn-ghost-bg-hover: rgba(255, 255, 255, 0.13);
+  --btn-ghost-text: #ffffff;
+  --btn-ghost-border: rgba(149, 170, 166, 0.28);
+  --btn-ghost-border-hover: rgba(149, 170, 166, 0.5);
+
+  /* Outline Button (.outline — Light Mode) */
+  --btn-outline-bg: rgba(86, 145, 102, 0.08);
+  --btn-outline-bg-hover: rgba(86, 145, 102, 0.16);
+  --btn-outline-text: #569166;
+  --btn-outline-text-hover: #3d7a52;
+  --btn-outline-border: rgba(86, 145, 102, 0.45);
+  --btn-outline-border-hover: #569166;
+
+  /* Standardized OCPP Connector Status Color Tokens */
+  --status-available: #569166;
+  --status-available-ink: #ffffff;
+  --status-available-soft: rgba(86, 145, 102, 0.12);
+
+  --status-charging: #1e6b87;
+  --status-charging-ink: #ffffff;
+  --status-charging-soft: rgba(30, 107, 135, 0.12);
+
+  --status-preparing: #b4690e;
+  --status-preparing-ink: #ffffff;
+  --status-preparing-soft: rgba(180, 105, 14, 0.12);
+
+  --status-faulted: #dc2626;
+  --status-faulted-ink: #ffffff;
+  --status-faulted-soft: rgba(220, 38, 38, 0.11);
+
+  --status-unavailable: #64748b;
+  --status-unavailable-ink: #ffffff;
+  --status-unavailable-soft: rgba(100, 116, 139, 0.14);
+
+  /* Semantic Aliases */
+  --bg: var(--color-background);
+  --bg-subtle: var(--color-surface-2);
+  --surface: var(--color-surface);
+  --surface-raised: var(--color-surface-2);
+  --surface-hover: var(--color-surface-3);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --text: var(--color-text);
+  --text-secondary: var(--color-primary);
+  --text-muted: var(--color-text-muted);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-ink: #ffffff;
+  --status-tint: 12%;
+}
+
+/* ==========================================================================
+   Dark Mode Palette
+   ========================================================================== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds & Surfaces */
+  --color-background: #080c0e;
+  --color-surface: #111618;
+  --color-surface-2: #171d20;
+  --color-surface-3: #1d2528;
+
+  /* Typography (Text Colors) */
+  --color-primary: #e4edf0;
+  --color-text: #e4edf0;
+  --color-text-muted: #8ab4be;
+
+  /* Borders & Elevation */
+  --color-border: #222e33;
+  --color-border-strong: #314249;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  /* Brand Accent (aligned with Dark Outline Button) */
+  --color-accent: #6ab87a;
+  --color-accent-hover: #569166;
+  --color-accent-soft: rgba(106, 184, 122, 0.14);
+
+  /* Ghost Button (Dark Mode) */
+  --btn-ghost-bg: rgba(255, 255, 255, 0.06);
+  --btn-ghost-bg-hover: rgba(255, 255, 255, 0.11);
+  --btn-ghost-text: #ffffff;
+  --btn-ghost-border: rgba(149, 170, 166, 0.28);
+  --btn-ghost-border-hover: rgba(149, 170, 166, 0.5);
+
+  /* Outline Button (.outline — Dark Mode) */
+  --btn-outline-bg: rgba(106, 184, 122, 0.08);
+  --btn-outline-bg-hover: rgba(106, 184, 122, 0.16);
+  --btn-outline-text: #6ab87a;
+  --btn-outline-text-hover: #6ab87a;
+  --btn-outline-border: rgba(106, 184, 122, 0.45);
+  --btn-outline-border-hover: #6ab87a;
+
+  /* Standardized OCPP Connector Status Color Tokens */
+  --status-available: #6ab87a;
+  --status-available-ink: #ffffff;
+  --status-available-soft: rgba(106, 184, 122, 0.14);
+
+  --status-charging: #4ba3c3;
+  --status-charging-ink: #ffffff;
+  --status-charging-soft: rgba(75, 163, 195, 0.16);
+
+  --status-preparing: #f59e0b;
+  --status-preparing-ink: #ffffff;
+  --status-preparing-soft: rgba(245, 158, 11, 0.15);
+
+  --status-faulted: #ef4444;
+  --status-faulted-ink: #ffffff;
+  --status-faulted-soft: rgba(239, 68, 68, 0.16);
+
+  --status-unavailable: #7c959e;
+  --status-unavailable-ink: #ffffff;
+  --status-unavailable-soft: rgba(124, 149, 158, 0.18);
+
+  /* Semantic Aliases */
+  --bg: var(--color-background);
+  --bg-subtle: var(--color-surface-2);
+  --surface: var(--color-surface);
+  --surface-raised: var(--color-surface-2);
+  --surface-hover: var(--color-surface-3);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --text: var(--color-text);
+  --text-secondary: var(--color-primary);
+  --text-muted: var(--color-text-muted);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-ink: #ffffff;
+  --status-tint: 15%;
+}

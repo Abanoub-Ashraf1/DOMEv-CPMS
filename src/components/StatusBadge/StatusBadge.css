@@ -1,0 +1,86 @@
+[data-status='Available'] {
+  --status-color: var(--status-available);
+  --status-soft: var(--status-available-soft);
+}
+[data-status='Charging'] {
+  --status-color: var(--status-charging);
+  --status-soft: var(--status-charging-soft);
+}
+[data-status='Preparing'],
+[data-status='Finishing'] {
+  --status-color: var(--status-preparing);
+  --status-soft: var(--status-preparing-soft);
+}
+[data-status='Faulted'] {
+  --status-color: var(--status-faulted);
+  --status-soft: var(--status-faulted-soft);
+}
+[data-status='Unavailable'],
+[data-status='Offline'] {
+  --status-color: var(--status-unavailable);
+  --status-soft: var(--status-unavailable-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--status-soft, var(--status-unavailable-soft));
+  border: 1px solid color-mix(in srgb, var(--status-color, var(--status-unavailable)) 42%, transparent);
+  color: var(--status-color, var(--status-unavailable));
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.badge--sm {
+  padding: 2px 8px;
+  font-size: 0.7rem;
+}
+
+.badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-color, var(--status-unavailable));
+  flex: none;
+  position: relative;
+}
+
+/* Subtle pulsing ring & soft glow animation for active OCPP Charging state */
+.badge[data-status='Charging'] {
+  animation: charging-glow 2.4s ease-in-out infinite;
+}
+
+.badge[data-status='Charging'] .badge__dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--status-charging);
+  animation: charging-pulse 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes charging-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes charging-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(75, 163, 195, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 12px 1px rgba(75, 163, 195, 0.32);
+  }
+}
